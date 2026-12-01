@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="KP1_PYTHON_APPLICATION_SERVER/KP1_PYTHON_APPLICATION_SERVER.vcxproj" />
+</Solution>
