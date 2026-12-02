@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="KP1_PYTHON_APPLICATION_SERVER/KP1_PYTHON_APPLICATION_SERVER.vcxproj" />
+  <Project Path="KP1_PYTHON_APPLICATION_SERVER/KP1_PYTHON_APPLICATION_SERVER.vcxproj" Id="ecf2ac12-8137-48a1-8461-47cab792ca42" />
 </Solution>
