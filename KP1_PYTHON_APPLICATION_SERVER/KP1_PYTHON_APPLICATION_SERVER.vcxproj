@@ -139,11 +139,13 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="buffer.c" />
     <ClCompile Include="event.c" />
     <ClCompile Include="input.c" />
     <ClCompile Include="main.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="buffer.h" />
     <ClInclude Include="event.h" />
     <ClInclude Include="input.h" />
   </ItemGroup>

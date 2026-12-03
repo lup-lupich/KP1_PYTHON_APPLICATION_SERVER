@@ -24,12 +24,18 @@
     <ClCompile Include="input.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="buffer.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="event.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="input.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="buffer.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
