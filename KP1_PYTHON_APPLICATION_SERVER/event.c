@@ -34,7 +34,7 @@ int parse_line(const char* line, Event* events) {
 		case ERROR_ERRORS: printf("Ошибка: отрицательное количество ошибок\n"); break;
 	}
 
-	if (status == 0) *events = temp;
+	if (status == OK) *events = temp;
 
 	return status;
 }
