@@ -1,16 +1,19 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
-#define FILE_NAME "input.txt"
+#define FILE_NAME_INPUT "input.txt"
+#define FILE_NAME_OUTPUT "output.txt"
 #include <stdio.h>
 #include <locale.h>
 #include "event.h"
 #include "input.h"
 #include "buffer.h"
+#include "output.h"
 
 int main(void) {
 
 	setlocale(LC_ALL, "RUS");
 
-	FILE* ptr_file;
+	FILE* ptr_file_in;
+	FILE* ptr_file_out;
 	Event e;
 
 	Event evs[SIZE_OF_BUFFER];
@@ -22,9 +25,10 @@ int main(void) {
 	int total_duplicate = 0;
 
 
-	if ((ptr_file = fopen(FILE_NAME, "rt")) == NULL) { printf("Ошибка чтения файла\n"); return -1; }
+	if ((ptr_file_in = fopen(FILE_NAME_INPUT, "rt")) == NULL) { printf("Ошибка чтения файла\n"); return -1; }
+	if ((ptr_file_out = fopen(FILE_NAME_OUTPUT, "wt")) == NULL) { printf("Ошибка записи файла\n"); return -1; }
 
-	while ((status_of_input_line = read_line(ptr_file, &e)) != END_OF_FILE) {
+	while ((status_of_input_line = read_line(ptr_file_in, &e)) != END_OF_FILE) {
 
 		count_input_lines++;
 
@@ -36,16 +40,21 @@ int main(void) {
 
 			if (archive(count_lines_in_buffer) == FULL_OF_BUFFER) { 
 				
-				total_in_archive += buffer_arch(evs, count_lines_in_buffer, &total_duplicate);
+				int in_archive = buffer_arch(evs, count_lines_in_buffer, &total_duplicate);
+
+				total_in_archive += in_archive;
+
+				write_to_file(ptr_file_out, evs, in_archive);
 
 				count_lines_in_buffer = 0;
 			}
 		}
 	}
 
-	if (count_lines_in_buffer != 0) total_in_archive += buffer_arch(evs, count_lines_in_buffer, &total_duplicate);
+	if (count_lines_in_buffer != 0) { total_in_archive += buffer_arch(evs, count_lines_in_buffer, &total_duplicate); write_to_file(ptr_file_out, evs, count_lines_in_buffer); }
 	
-	fclose(ptr_file);
+	fclose(ptr_file_in);
+	fclose(ptr_file_out);
 
 	printf("\nВсего строк: %d\n", count_input_lines);
 	printf("Корректных строк: %d\n", count_valid_lines);
