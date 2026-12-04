@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <math.h>
+#include <stdlib.h>
 
 #include "buffer.h"
 #include "event.h"
@@ -78,4 +78,23 @@ Event* sort_events(Event* evs, int size) {
 	}
 
 	return evs;
+}
+
+int buffer_arch(Event* evs, int count, int* duplicates) {
+	
+	Event max_req_event;
+
+	int new_count = del_duplicate(evs, count);
+
+	*duplicates += count - new_count;
+
+	find_event(evs, &max_req_event, new_count);
+
+	printf("Событие с максимальным количеством requests: {%.2d:%.2d %d %d %d}\n", max_req_event.h, max_req_event.m, max_req_event.node, max_req_event.requests, max_req_event.errors);
+
+	sort_events(evs, new_count);
+
+	printf("Архивация %d событий\n", new_count); 
+		
+	return new_count;
 }

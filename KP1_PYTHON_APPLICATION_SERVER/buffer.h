@@ -12,5 +12,6 @@ int archive(int count);
 int del_duplicate(Event* evs, int size);
 Event* find_event(Event* evs, Event* max_req_event, int size);
 Event* sort_events(Event* evs, int size);
+int buffer_arch(Event* evs, int count, int* duplicates);
 
 #endif
