@@ -1,30 +1,48 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
-#define FILE_NAME_INPUT "tests/test8.txt"
-#define FILE_NAME_OUTPUT "output.txt"
-#define FILE_ERROR -9
+﻿/* Лупачев С.С. бТИИ-262 */
+
+/* Основной модуль программы.
+* Осуществляет чтение событий из файла, накопление событий в буфере,
+* обработку, архивацию и запись результатов в файл
+*/
+
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <locale.h>
 #include "event.h"
 #include "input.h"
 #include "buffer.h"
 #include "output.h"
+#define FILE_NAME_INPUT "tests/test8.txt"	/* Имя входного файла */
+#define FILE_NAME_OUTPUT "output.txt"		/* Имя архивного файла */
+#define FILE_ERROR -9						/* Код ошибки открытия файла */
 
+/*
+* Запускает чтение, парсинг, накопление в буфере, обработку, архивацию и запись событий в файл
+* Возвращает 0 при успешном завершении, FILE_ERROR при ошибке открытия файла
+*/
 int main(void) {
 
 	setlocale(LC_ALL, "RUS");
-
+	/* Указатели на файлы */
 	FILE* ptr_file_in;
 	FILE* ptr_file_out;
+
+	/* Структура для считывания событий */
 	Event e;
 
+	/* Массивы событий: буфер и архив */
 	Event evs[SIZE_OF_BUFFER];
 	Event evs_archive[SIZE_OF_BUFFER];
+
+	/* Счетчики */
 	int count_input_lines = 0;
 	int count_valid_lines = 0;
 	int count_lines_in_buffer = 0;
-	int status_of_input_line;
 	int total_in_archive = 0;
 	int total_duplicate = 0;
+
+	/* Статус проверки строки */
+	int status_of_input_line;
 
 
 	if ((ptr_file_in = fopen(FILE_NAME_INPUT, "rt")) == NULL) { 
@@ -52,7 +70,7 @@ int main(void) {
 
 			if (archive(count_lines_in_buffer) == FULL_OF_BUFFER) { 
 				
-				int in_archive = buffer_process(evs, evs_archive, count_lines_in_buffer, &total_duplicate);
+				int in_archive = buffer_process(evs, evs_archive, count_lines_in_buffer, &total_duplicate); /* Количество строк для архивации текущего буфера */
 
 				total_in_archive += in_archive;
 
@@ -65,7 +83,7 @@ int main(void) {
 
 	if (count_lines_in_buffer != 0) { 
 
-		int in_archive = buffer_process(evs, evs_archive, count_lines_in_buffer, &total_duplicate);
+		int in_archive = buffer_process(evs, evs_archive, count_lines_in_buffer, &total_duplicate); /* Количество строк для архивации текущего буфера */
 
 		total_in_archive += in_archive;
 

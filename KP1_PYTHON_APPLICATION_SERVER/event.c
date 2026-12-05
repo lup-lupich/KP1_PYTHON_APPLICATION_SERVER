@@ -1,9 +1,17 @@
-﻿#define _CRT_SECURE_NO_WARNINGS
+﻿/* Лупачев С.С. бТИИ-262 */
 
+/* Модуль парсинга строки */
+
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include "event.h"
 
-int check_input_line(Event* events) {
+/*
+* Проверяет корректность значений полей структуры Event
+* events - указатель на структуру Event
+* Возвращает код ошибки, если значения некорректны, иначе возвращает OK
+*/
+static int check_input_line(Event* events) {
 
 	if (events->h < 0 || events->h > 23) return ERROR_HOUR;
 	if (events->m < 0 || events->m > 59) return ERROR_MINUTE;
@@ -14,6 +22,14 @@ int check_input_line(Event* events) {
 	return OK;
 }
 
+/*
+* Парсит строку в структуру Event
+* line - строка для парсинга, events - указатель на структуру Event
+* Возвращает код ошибки, если значения некорректны, иначе возвращает OK
+* Заполняет структуру Event, если значения корректны
+* Выводит сообщение об ошибке в случае некорректных значений
+* Вызывает функцию check_input_line()
+*/
 int parse_line(const char* line, Event* events) {
 
 	int status;

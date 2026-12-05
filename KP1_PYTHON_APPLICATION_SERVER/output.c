@@ -1,7 +1,15 @@
-﻿#include <stdio.h>
+﻿/* Лупачев С.С. бТИИ-262 */
 
-#include "event.h"
+/* Модуль записи событий в файл */
 
+#include <stdio.h>
+#include "output.h"
+
+/*
+* Записывает события из массива структур в файл
+* ptr_file - указатель на начало файла, evs - указатель на массив структур Event, size - количество событий
+* Возвращает void
+*/
 void write_to_file(FILE* ptr_file, Event* evs, int size) {
 	
 	for (int i = 0; i < size; i++) {

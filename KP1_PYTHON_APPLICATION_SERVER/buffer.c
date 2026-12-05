@@ -1,9 +1,17 @@
-﻿#include <stdio.h>
+﻿/* Лупачев С.С. бТИИ-262 */
+
+/* Модуль обработки буфера событий */
+
+#include <stdio.h>
 #include <stdlib.h>
-
 #include "buffer.h"
-#include "event.h"
 
+/*
+* Добавляет событие в буфер
+* e - указатель на добавляемое событие, evs - указатель на массив событий, i - индекс события в буфере
+* Возвращает BUFFER_ERROR, если буфер переполнен, иначе возвращает OK
+* Заполняет массив событий evs новым событием e
+*/
 int add_buffer(Event* e, Event* evs, int i) {
 
 	if (i >= SIZE_OF_BUFFER) return BUFFER_ERROR;
@@ -13,6 +21,11 @@ int add_buffer(Event* e, Event* evs, int i) {
 	return OK;
 }
 
+/*
+* Проверяет, нужна ли архивация буфера
+* count - текущее количество событий в буфере
+* Возвращает FULL_OF_BUFFER, если буфер заполнен на 80%, иначе возвращает OK
+*/
 int archive(int count) {
 
 	if (count >= (int)(SIZE_OF_BUFFER * 0.8)) return FULL_OF_BUFFER;
@@ -20,13 +33,25 @@ int archive(int count) {
 	return OK;	
 }
 
-int is_duplicate(Event* ev1, Event* ev2) {
+/*
+* Проверяет, является ли одно событие дубликатом другого
+* ev1 - указатель на первое событие, ev2 - указатель на второе событие
+* Возвращает 1, если события являются дубликатами, иначе возвращает 0
+*/
+static int is_duplicate(Event* ev1, Event* ev2) {
 	if ((ev1->node == ev2->node) && (ev1->requests == ev2->requests) 
 		&& abs((((ev2->h * 60 + ev2->m) - (ev1->h * 60 + ev1->m)))) <= 10) return 1;
 	return 0;
 }
 
-int del_duplicate(Event* evs, Event* archive, int size) {
+/*
+* Удаляет дубликаты событий
+* evs - указатель на буфер событий, archive - указатель на массив для архивации, size - количество событий в буфере
+* Возвращает количество событий в массиве archive
+* Записывает в массив событий для архивации, не меняя буфер
+* Вызывает функцию is_duplicate()
+*/
+static int del_duplicate(Event* evs, Event* archive, int size) {
 
 	int size_archive = 0;
 
@@ -45,7 +70,13 @@ int del_duplicate(Event* evs, Event* archive, int size) {
 	return size_archive;
 }
 
-Event* find_event(Event* evs, Event* max_req_event, int size) {
+/*
+* Находит событие с максимальным количеством requests
+* evs - указатель на массив событий в архиве, max_req_event - указатель на структуру Event, size - количество событий в архиве
+* Возвращает указатель на событие с максимальным количеством requests
+* Заполняет структуру max_req_event событием с максимальным количеством requests
+*/
+static Event* find_event(Event* evs, Event* max_req_event, int size) {
 
 	int maximum = evs[0].requests;
 	*max_req_event = evs[0];
@@ -61,7 +92,13 @@ Event* find_event(Event* evs, Event* max_req_event, int size) {
 	return max_req_event;
 }
 
-Event* sort_events(Event* evs, int size) {
+/*
+* Сортирует события по времени по возрастанию
+* evs - указатель на массив событий в архиве, size - количество событий в архиве
+* Возвращает указатель на отсортированный массив событий
+* Сортирует массив событий в архиве
+*/
+static Event* sort_events(Event* evs, int size) {
 
 	for (int i = 0; i < size - 1; i++) {
 
@@ -82,6 +119,14 @@ Event* sort_events(Event* evs, int size) {
 	return evs;
 }
 
+/*
+* Обрабатывает события в буфере
+* evs - указатель на буфер событий, archive - указатель на массив для архивации, count - количество событий в буфере, duplicates - указатель на переменную для подсчета дубликатов
+* Возвращает количество событий в массиве archive
+* Изменяет переменную duplicates, увеличивая ее на количество удаленных дубликатов
+* Выводит в консоль событие с максимальным количеством requests и количество событий в архиве
+* Вызывает функции del_duplicate(), find_event() и sort_events()
+*/
 int buffer_process(Event* evs, Event* archive, int count, int* duplicates) {
 	
 	Event max_req_event;

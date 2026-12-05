@@ -1,8 +1,16 @@
-﻿#include <stdio.h>
+﻿/* Лупачев С.С. бТИИ-262 */
 
+/* Модуль чтения строки из файла */
+
+#include <stdio.h>
 #include "input.h"
-#include "event.h"
 
+/*
+* Читает строку из файла
+* file - указатель на начало файла, events - указатель на структуру Event
+* Возвращает END_OF_FILE, если достигнут конец файла, иначе возвращает parse_line(line, events)
+* Вызывает функцию parse_line()
+*/
 int read_line(FILE* file, Event* events) {
 
 	char line[MAX_LINE];
