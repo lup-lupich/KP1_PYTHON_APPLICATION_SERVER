@@ -20,30 +20,29 @@ int archive(int count) {
 	return OK;	
 }
 
-int del_duplicate(Event* evs, int size) {
+int is_duplicate(Event* ev1, Event* ev2) {
+	if ((ev1->node == ev2->node) && (ev1->requests == ev2->requests) 
+		&& abs((((ev2->h * 60 + ev2->m) - (ev1->h * 60 + ev1->m)))) <= 10) return 1;
+	return 0;
+}
 
-	int new_size = size;
+int del_duplicate(Event* evs, Event* archive, int size) {
 
-	for (int i = 0; i < new_size - 1; i++) {
+	int size_archive = 0;
 
-		for (int j = i + 1; j < new_size; j++) {
+	for (int i = 0; i < size; i++) {
 
-			if ((evs[i].node == evs[j].node) && (evs[i].requests == evs[j].requests) && abs((((evs[j].h * 60 + evs[j].m) - (evs[i].h * 60 + evs[i].m)))) <= 10) {
+		int flag = 0;
 
-				new_size--;
+		for (int j = 0; j < size_archive; j++) {
 
-				for (int k = j; k < new_size; k++) {
-
-					evs[k] = evs[k + 1];
-				}
-
-				j--;
-			}
-
+			if (is_duplicate(&evs[i], &archive[j])) { flag = 1; break; }
 		}
+
+		if (flag == 0) { archive[size_archive] = evs[i]; size_archive++; }
 	}
 
-	return new_size;
+	return size_archive;
 }
 
 Event* find_event(Event* evs, Event* max_req_event, int size) {
@@ -53,7 +52,10 @@ Event* find_event(Event* evs, Event* max_req_event, int size) {
 
 	for (int i = 1; i < size; i++) {
 
-		if (evs[i].requests > maximum) { maximum = evs[i].requests;  *max_req_event = evs[i]; }
+		if (evs[i].requests > maximum) { 
+			maximum = evs[i].requests;  
+			*max_req_event = evs[i]; 
+		}
 	}
 
 	return max_req_event;
@@ -80,19 +82,20 @@ Event* sort_events(Event* evs, int size) {
 	return evs;
 }
 
-int buffer_arch(Event* evs, int count, int* duplicates) {
+int buffer_process(Event* evs, Event* archive, int count, int* duplicates) {
 	
 	Event max_req_event;
 
-	int new_count = del_duplicate(evs, count);
+	int new_count = del_duplicate(evs, archive, count);
 
 	*duplicates += count - new_count;
 
-	find_event(evs, &max_req_event, new_count);
+	find_event(archive, &max_req_event, new_count);
 
-	printf("Событие с максимальным количеством requests: {%.2d:%.2d %d %d %d}\n", max_req_event.h, max_req_event.m, max_req_event.node, max_req_event.requests, max_req_event.errors);
+	printf("Событие с максимальным количеством requests: {%.2d:%.2d %d %d %d}\n", 
+			max_req_event.h, max_req_event.m, max_req_event.node, max_req_event.requests, max_req_event.errors);
 
-	sort_events(evs, new_count);
+	sort_events(archive, new_count);
 
 	printf("Архивация %d событий\n", new_count); 
 		
