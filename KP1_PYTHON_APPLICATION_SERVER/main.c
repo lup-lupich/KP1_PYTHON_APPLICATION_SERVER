@@ -1,5 +1,5 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
-#define FILE_NAME_INPUT "input.txt"
+#define FILE_NAME_INPUT "tests/test8.txt"
 #define FILE_NAME_OUTPUT "output.txt"
 #define FILE_ERROR -9
 #include <stdio.h>
